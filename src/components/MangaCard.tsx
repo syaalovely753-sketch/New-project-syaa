@@ -10,7 +10,6 @@ export default function MangaCard({ item }: { item: MangaItem }) {
           <img
             src={item.cover}
             alt={item.title}
-            referrerPolicy="no-referrer"
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -20,4 +19,4 @@ export default function MangaCard({ item }: { item: MangaItem }) {
       {item.latest && <p className="mt-0.5 text-xs text-mute">{item.latest}</p>}
     </Link>
   );
-      }
+}
