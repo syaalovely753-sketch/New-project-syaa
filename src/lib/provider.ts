@@ -1,5 +1,5 @@
 import type { MangaProvider } from "./types";
-import { mangamint } from "./providers/mangamint";
+import { mangadex } from "./providers/mangadex";
 
 // Satu-satunya tempat yang perlu diubah kalau mau ganti sumber data.
-export const provider: MangaProvider = mangamint;
+export const provider: MangaProvider = mangadex;
