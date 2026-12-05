@@ -4,9 +4,10 @@ import type { MangaItem, MangaType } from "@/lib/types";
 import MangaCard from "@/components/MangaCard";
 import ErrorBox from "@/components/ErrorBox";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const TYPES: { id: MangaType; label: string }[] = [
+  { id: "anime", label: "Anime" },
   { id: "manga", label: "Manga" },
   { id: "manhwa", label: "Manhwa" },
   { id: "manhua", label: "Manhua" },
@@ -17,7 +18,7 @@ export default async function Home({
 }: {
   searchParams: { type?: string; page?: string };
 }) {
-  const type = (TYPES.find((t) => t.id === searchParams.type)?.id ?? "manga") as MangaType;
+  const type = (TYPES.find((t) => t.id === searchParams.type)?.id ?? "anime") as MangaType;
   const page = Math.max(1, Number(searchParams.page) || 1);
 
   let items: MangaItem[] = [];
@@ -37,7 +38,7 @@ export default async function Home({
         </p>
       </section>
 
-      <nav className="mb-6 flex gap-2">
+      <nav className="mb-6 flex flex-wrap gap-2">
         {TYPES.map((t) => (
           <Link
             key={t.id}
@@ -79,4 +80,4 @@ export default async function Home({
       </div>
     </>
   );
-  }
+}
