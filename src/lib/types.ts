@@ -1,4 +1,4 @@
-export type MangaType = "manga" | "manhwa" | "manhua";
+export type MangaType = "anime" | "manga" | "manhwa" | "manhua";
 
 export interface MangaItem {
   slug: string;
@@ -13,6 +13,11 @@ export interface ChapterRef {
   title: string;
 }
 
+export interface LinkRef {
+  name: string;
+  url: string;
+}
+
 export interface MangaDetail {
   slug: string;
   title: string;
@@ -22,6 +27,7 @@ export interface MangaDetail {
   author: string;
   genres: string[];
   chapters: ChapterRef[];
+  links: LinkRef[];
 }
 
 export interface ChapterData {
@@ -30,7 +36,6 @@ export interface ChapterData {
 }
 
 // Semua sumber data harus mengikuti kontrak ini.
-// Mau ganti ke MangaDex atau sumber lain? Cukup bikin file baru di providers/.
 export interface MangaProvider {
   list(type: MangaType, page: number): Promise<MangaItem[]>;
   search(query: string): Promise<MangaItem[]>;
