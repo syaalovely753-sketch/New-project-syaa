@@ -31,8 +31,7 @@ export async function GET(req: NextRequest) {
     headers: {
       "Content-Type": upstream.headers.get("content-type") ?? "image/jpeg",
       "Cache-Control": "public, max-age=86400, s-maxage=86400",
-      // Penting: biar Netlify membedakan gambar berdasarkan alamat lengkapnya.
       "Netlify-Vary": "query",
     },
   });
-}
+                                         }
